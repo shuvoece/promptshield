@@ -7,7 +7,7 @@ name = "promptshield"
 version = "0.1.0"
 description = "A prompt-injection firewall for LLM applications: input/output scanning, secret redaction, RAG document filtering and tool-call policies."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "shuvoece" }]
 keywords = ["llm", "security", "prompt-injection", "jailbreak", "ai-security", "guardrails", "rag"]
@@ -45,7 +45,7 @@ addopts = "-q"
 
 [tool.ruff]
 line-length = 120
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]

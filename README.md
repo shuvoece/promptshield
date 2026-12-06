@@ -12,7 +12,7 @@ PromptShield sits between your application and a large language model and enforc
 Use it as a **Python library**, a **CLI**, or a drop-in **OpenAI-compatible proxy**.
 
 [![CI](https://github.com/shuvoece/promptshield/actions/workflows/ci.yml/badge.svg)](https://github.com/shuvoece/promptshield/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ---
