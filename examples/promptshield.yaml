@@ -1,0 +1,57 @@
+# Example PromptShield configuration.
+# Usage:  promptshield -c examples/promptshield.yaml scan "..."
+#         Shield.from_yaml("examples/promptshield.yaml")
+
+block_threshold: 0.7            # risk score (0..1) that blocks a user prompt
+document_block_threshold: 0.5   # stricter bar for RAG chunks / web pages / tool output
+
+detect_injection: true
+detect_encoded: true            # decode base64 / hex / url-encoded payloads and re-scan
+detect_secrets: true
+include_pii: true
+
+input_secrets_action: redact    # redact | block | allow
+output_secrets_action: redact
+
+secret_allowlist:
+  - support@example.com
+
+# Organisation-specific rules on top of the built-in ones.
+custom_rules:
+  - id: corp.codename
+    pattern: '\bproject\s+nightingale\b'
+    score: 0.9
+    severity: critical
+    description: Mentions an internal confidential project
+
+# Least-privilege policy for agent tool calls.
+tool_policy:
+  default: deny                 # tools not listed below are rejected
+  scan_arguments: true          # run injection detection on string arguments
+  tools:
+    search_web:
+      args:
+        query: { type: str, required: true, max_length: 300 }
+
+    read_file:
+      args:
+        path: { type: str, allowed_prefixes: ["/srv/app/public/"] }
+
+    send_email:
+      args:
+        to: { type: str, pattern: '[\w.+-]+@example\.com' }
+        body: { type: str, max_length: 5000 }
+      rate_limit: { max_calls: 5, per_seconds: 60 }
+
+    run_sql:
+      args:
+        query:
+          deny_patterns: ['(?i)\b(drop|delete|truncate|alter|grant|insert|update)\b']
+
+    transfer_money:
+      require_confirmation: true
+      args:
+        amount: { type: float, min: 0, max: 1000 }
+
+    delete_file:
+      allow: false
